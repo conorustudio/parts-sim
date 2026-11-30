@@ -8,7 +8,7 @@
 <style>
   body { font-family: 'Zen Maru Gothic', sans-serif; background: #F8F1E5; color: #4a3f35; margin: 0; padding: 14px; text-align: center; }
   .box { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-  h2 { font-size: 17px; margin: 0 0 12px; }
+  h2 { font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif; font-size: 23px; font-weight: 600; letter-spacing: 0.04em; color: #5c4b3c; margin: 0 0 12px; }
   .preview { background: #fff; border: 2px solid #efe8dd; border-radius: 16px; padding: 20px 8px; min-height: 95px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin-bottom: 10px; }
   .part { cursor: pointer; padding: 4px; border-radius: 10px; transition: 0.15s; background: #fff; display: inline-flex; }
   .part.active { outline: 2.5px dashed #c89d7c; transform: scale(1.06); z-index: 2; }
@@ -62,13 +62,15 @@
     { id: 10, name: "10.RAMUNE", hex: "#71B8DF" },
     { id: 11, name: "11.MARSHMALLOW", hex: "#EAE3D2" }
   ];
+
+  // ▼ ここで初期文字「CONORU」の色を指定しています（数字を変えると色が変わります）
   let items = [
-    { char: "C", color: COLORS[3] },
-    { char: "O", color: COLORS[5] },
-    { char: "N", color: COLORS[1] },
-    { char: "O", color: COLORS[9] },
-    { char: "R", color: COLORS[2] },
-    { char: "U", color: COLORS[7] }
+    { char: "C", color: COLORS[3] }, // 4.PEACH
+    { char: "O", color: COLORS[5] }, // 6.COCOA
+    { char: "N", color: COLORS[1] }, // 2.BUTTER
+    { char: "O", color: COLORS[5] }, // 10.RAMUNE
+    { char: "R", color: COLORS[2] }, // 3.HONEY
+    { char: "U", color: COLORS[7] }  // 8.PISTACHIO
   ];
   let sel = 0;
   const cache = {};
