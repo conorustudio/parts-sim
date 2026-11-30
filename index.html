@@ -27,8 +27,7 @@
   .a-btn { font-family: inherit; font-weight: 700; background: #fff; border: 1.5px solid #dcd2c4; border-radius: 8px; padding: 7px 0; font-size: 14px; color: #4a3f35; cursor: pointer; }
   .a-btn:active { background: #eee6dc; }
   .order { background: #faf7f2; border: 1px solid #e6dfd5; border-radius: 12px; padding: 12px; }
-  .o-text { font-size: 11px; color: #5c4f42; word-break: break-all; margin-bottom: 10px; line-height: 1.5; }
-  .copy-btn { background: #4a3f35; color: #fff; border: none; border-radius: 25px; padding: 11px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+  .o-text { font-size: 11px; color: #5c4f42; word-break: break-all; line-height: 1.6; text-align: left; }
 </style>
 </head>
 <body>
@@ -45,9 +44,8 @@
   <div class="title">② アルファベットを選ぶ（A〜Z）</div>
   <div class="alpha" id="alphabet"></div>
   <div class="order">
-    <div class="title" style="margin-top:0;">📋 現在の組み合わせ（BASE注文用）</div>
+    <div class="title" style="margin-top:0;">📋 現在の組み合わせ</div>
     <div class="o-text" id="orderSummary"></div>
-    <button class="copy-btn" onclick="copyOrder()">注文用テキストをコピーする</button>
   </div>
 </div>
 <script>
@@ -123,6 +121,7 @@
       b.onclick = () => { items[sel].char = l; if (sel < items.length - 1) sel++; render(); };
       aEl.appendChild(b);
     });
+    document.fonts.ready.then(() => render());
     render();
   }
 
@@ -145,7 +144,6 @@
 
   function addChar() { if (items.length < 10) { items.push({ char: "A", color: COLORS[0] }); sel = items.length - 1; render(); } }
   function removeChar() { if (items.length > 1) { items.splice(sel, 1); if (sel >= items.length) sel = items.length - 1; render(); } }
-  function copyOrder() { navigator.clipboard.writeText(document.getElementById("orderSummary").textContent).then(() => alert("コピーしました！BASEの備考欄に貼り付けてください。")); }
   init();
 </script>
 </body>
