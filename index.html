@@ -11,12 +11,12 @@
   .box { max-width: 560px; width: 100%; margin: 0 auto; background: #fff; border-radius: 20px; padding: 16px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
   h2 { font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif; font-size: 23px; font-weight: 600; letter-spacing: 0.04em; color: #5c4b3c; margin: 0 0 12px; }
   
-  /* プレビューエリア（最大5文字で折り返す設計） */
+  /* プレビューエリア（1〜6文字は1列、7〜10文字は自動で半分の2列） */
   .preview { background: #fff; border: 2px solid #efe8dd; border-radius: 16px; padding: 16px 8px; min-height: 95px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
-  .preview-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; width: 100%; max-width: 340px; }
-  .part { cursor: pointer; padding: 3px; border-radius: 10px; transition: 0.15s; background: #fff; display: flex; justify-content: center; align-items: center; width: calc((100% - 16px) / 5); }
+  .preview-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; width: 100%; max-width: 390px; }
+  .part { cursor: pointer; padding: 3px; border-radius: 10px; transition: 0.15s; background: #fff; display: flex; justify-content: center; align-items: center; width: calc((100% - 20px) / 6); }
   .part.active { outline: 2.5px dashed #c89d7c; transform: scale(1.06); z-index: 2; }
-  canvas { height: clamp(44px, 12vw, 56px); width: auto; max-width: 100%; display: block; object-fit: contain; }
+  canvas { height: clamp(40px, 11vw, 54px); width: auto; max-width: 100%; display: block; object-fit: contain; }
   
   .hint { font-size: 11px; color: #8c7b6b; margin-bottom: 14px; }
   .btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
@@ -150,9 +150,14 @@
   function render() {
     const prev = document.getElementById("preview");
     prev.innerHTML = "";
+    // 6文字までは1列、7文字以上は半分（4〜5文字）で折り返す
+    const cols = items.length <= 6 ? 6 : Math.ceil(items.length / 2);
+    const partWidth = `calc((100% - ${(cols - 1) * 4}px) / ${cols})`;
+
     items.forEach((it, i) => {
       const w = document.createElement("div");
       w.className = "part" + (i === sel ? " active" : "");
+      w.style.width = partWidth;
       w.onclick = () => { sel = i; render(); };
       const c = document.createElement("canvas");
       draw(c, it.char, it.color.hex);
