@@ -7,37 +7,37 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body { font-family: 'Zen Maru Gothic', sans-serif; background: #F8F1E5; color: #4a3f35; margin: 0; padding: 12px; text-align: center; }
+  body { font-family: 'Outfit', 'Zen Kaku Gothic New', sans-serif; font-weight: 400; background: #F8F1E5; color: #4a3f35; margin: 0; padding: 12px; text-align: center; }
   .box { max-width: 560px; width: 100%; margin: 0 auto; background: #fff; border-radius: 20px; padding: 16px 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-  h2 { font-family: 'Fredoka', 'Zen Maru Gothic', sans-serif; font-size: 23px; font-weight: 600; letter-spacing: 0.04em; color: #5c4b3c; margin: 0 0 12px; }
+  h2 { font-family: 'Outfit', 'Zen Kaku Gothic New', sans-serif; font-size: 24px; font-weight: 300; letter-spacing: 0.08em; color: #5c4b3c; margin: 0 0 12px; }
   
   /* プレビューエリア（1〜6文字は1列、7〜10文字は自動で半分の2列） */
   .preview { background: #fff; border: 2px solid #efe8dd; border-radius: 16px; padding: 16px 8px; min-height: 95px; display: flex; justify-content: center; align-items: center; margin-bottom: 10px; }
   .preview-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; width: 100%; max-width: 390px; }
   .part { cursor: pointer; padding: 3px; border-radius: 10px; transition: 0.15s; background: #fff; display: flex; justify-content: center; align-items: center; width: calc((100% - 20px) / 6); }
-  .part.active { outline: 2.5px dashed #c89d7c; transform: scale(1.06); z-index: 2; }
+  .part.active { outline: 2px dashed #c89d7c; transform: scale(1.06); z-index: 2; }
   canvas { height: clamp(40px, 11vw, 54px); width: auto; max-width: 100%; display: block; object-fit: contain; }
   
   .hint { font-size: 11px; color: #8c7b6b; margin-bottom: 14px; }
   .btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
-  .act-btn { background: #e6d7c3; border: none; border-radius: 20px; padding: 8px 16px; font-family: inherit; font-weight: 700; font-size: 12px; color: #4a3f35; cursor: pointer; }
+  .act-btn { background: #e6d7c3; border: none; border-radius: 20px; padding: 8px 16px; font-family: inherit; font-weight: 500; font-size: 12px; color: #4a3f35; cursor: pointer; }
   .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .title { font-size: 12px; font-weight: 700; margin: 12px 0 8px; text-align: left; }
+  .title { font-size: 12px; font-weight: 500; margin: 12px 0 8px; text-align: left; }
   
   /* カラーパレット（はみ出し防止設定） */
   .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 4px; margin-bottom: 16px; }
   .c-item { display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 2px; cursor: pointer; font-family: inherit; width: 100%; min-width: 0; }
   .c-dot { width: 32px; height: 32px; border-radius: 50%; margin-bottom: 4px; border: 2px solid rgba(74,63,53,0.15); transition: 0.15s; flex-shrink: 0; }
-  .c-item.selected .c-dot { border: 2.5px solid #4a3f35; transform: scale(1.12); }
-  .c-name { font-size: 9px; font-weight: 700; color: #4a3f35; line-height: 1.15; word-break: break-word; overflow-wrap: anywhere; width: 100%; }
+  .c-item.selected .c-dot { border: 2px solid #4a3f35; transform: scale(1.12); }
+  .c-name { font-family: 'Outfit', 'Zen Kaku Gothic New', sans-serif; font-size: 9.5px; font-weight: 300; letter-spacing: 0.02em; color: #4a3f35; line-height: 1.2; word-break: break-word; overflow-wrap: anywhere; width: 100%; }
   
   /* アルファベットボタン */
   .alpha { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-bottom: 18px; }
-  .a-btn { font-family: inherit; font-weight: 700; background: #fff; border: 1.5px solid #dcd2c4; border-radius: 8px; padding: 7px 0; font-size: 14px; color: #4a3f35; cursor: pointer; width: 100%; }
+  .a-btn { font-family: 'Outfit', sans-serif; font-weight: 300; background: #fff; border: 1.5px solid #dcd2c4; border-radius: 8px; padding: 7px 0; font-size: 15px; color: #4a3f35; cursor: pointer; width: 100%; }
   .a-btn:active { background: #eee6dc; }
   
   .order { background: #F8F1E5; border: 1px solid #e6dfd5; border-radius: 12px; padding: 12px; }
-  .o-text { font-size: 11px; color: #5c4f42; word-break: break-all; line-height: 1.6; text-align: left; }
+  .o-text { font-size: 11px; font-weight: 400; color: #5c4f42; word-break: break-all; line-height: 1.6; text-align: left; }
 
   /* スマホ（画面幅420px以下）の時はカラーチャートを4列にしてさらに見やすくする */
   @media (max-width: 420px) {
